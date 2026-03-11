@@ -1,103 +1,70 @@
 return {
   "NickvanDyke/opencode.nvim",
   dependencies = {
-    {
-      "folke/snacks.nvim",
-      opts = {
-        input = {},
-        picker = {},
-        terminal = {},
-      },
-    },
+    -- Recommended for `ask()` and `select()`.
+    -- Required for `snacks` provider.
+    ---@module 'snacks' <- Loads `snacks.nvim` types for configuration intellisense.
+    { "folke/snacks.nvim", opts = { input = {}, picker = {}, terminal = {} } },
   },
-  opts = function()
+  config = function()
+    local opencode_cmd = "opencode --port"
+    ---@type snacks.terminal.Opts
     local snacks_terminal_opts = {
-      position = "left",
-      width = 0.35,
-      enter = false,
-      on_win = function(self)
-        opencode.terminal(self.win)
-      end,
+      win = {
+        position = "left",
+        width = 0.35, -- 35% de l'écran
+        enter = false,
+        on_win = function(win)
+          require("opencode.terminal").setup(win.win)
+        end,
+      },
     }
 
+    ---@type opencode.Opts
     vim.g.opencode_opts = {
       server = {
-        start = function(cmd)
-          Snacks.terminal.open(cmd, snacks_terminal_opts)
+        start = function()
+          require("snacks.terminal").open(opencode_cmd, snacks_terminal_opts)
         end,
         stop = function()
-          Snacks.terminal.open(nil, snacks_terminal_opts)
+          require("snacks.terminal").get(opencode_cmd, snacks_terminal_opts):close()
         end,
-        toggle = function(cmd)
-          Snacks.terminal.toggle(cmd, snacks_terminal_opts)
+        toggle = function()
+          require("snacks.terminal").toggle(opencode_cmd, snacks_terminal_opts)
         end,
       },
     }
 
+    -- Required for `opts.events.reload`.
     vim.o.autoread = true
-  end,
-  keys = {
-    {
-      "<C-o>",
-      function()
-        opencode.toggle()
-      end,
-      desc = "Toggle opencode",
-      mode = { "n", "t" },
-    },
-    {
-      "<C-a>",
-      function()
-        opencode.ask("@this: ", { submit = true })
-      end,
-      desc = "Ask opencode",
-      mode = { "n", "v" },
-    },
-    {
-      "<C-x>",
-      function()
-        opencode.select()
-      end,
-      desc = "Select opencode",
-      mode = { "t" },
-    },
-    {
-      "go",
-      function()
-        opencode.operator()
-      end,
-      desc = "Opencode operator",
-      mode = { "n" },
-    },
-    {
-      "goo",
-      function()
-        opencode.operator()
-      end,
-      desc = "Opencode operator line",
-      mode = { "n" },
-    },
-    {
-      "<S-C-u>",
-      function()
-        opencode.scroll(-5)
-      end,
-      desc = "Scroll opencode up",
-      mode = { "n", "v" },
-    },
-    {
-      "<S-C-d>",
-      function()
-        opencode.scroll(5)
-      end,
-      desc = "Scroll opencode down",
-      mode = { "n", "v" },
-    },
-  },
-  config = function(_, opts)
+
+    -- Keymaps
+    vim.keymap.set({ "n", "x" }, "<C-a>", function()
+      require("opencode").ask("@this: ", { submit = true })
+    end, { desc = "Ask opencode…" })
+    vim.keymap.set({ "n", "x" }, "<C-x>", function()
+      require("opencode").select()
+    end, { desc = "Execute opencode action…" })
+    vim.keymap.set({ "n", "t" }, "<C-o>", function()
+      require("opencode").toggle()
+    end, { desc = "Toggle opencode" })
+
+    vim.keymap.set({ "n", "x" }, "go", function()
+      return require("opencode").operator("@this ")
+    end, { desc = "Add range to opencode", expr = true })
+    vim.keymap.set("n", "goo", function()
+      return require("opencode").operator("@this ") .. "_"
+    end, { desc = "Add line to opencode", expr = true })
+
+    vim.keymap.set("n", "<S-C-u>", function()
+      require("opencode").command("session.half.page.up")
+    end, { desc = "Scroll opencode up" })
+    vim.keymap.set("n", "<S-C-d>", function()
+      require("opencode").command("session.half.page.down")
+    end, { desc = "Scroll opencode down" })
+
     -- Remap + and - to avoid conflict with C-a / C-x
-    vim.keymap.set("n", "+", "<C-a>", { desc = "Increment number" })
-    vim.keymap.set("n", "-", "<C-x>", { desc = "Decrement number" })
-    opts()
+    vim.keymap.set("n", "+", "<C-a>", { desc = "Increment under cursor", noremap = true })
+    vim.keymap.set("n", "-", "<C-x>", { desc = "Decrement under cursor", noremap = true })
   end,
 }
