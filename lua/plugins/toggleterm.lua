@@ -3,10 +3,10 @@ return {
   version = "*",
   opts = {
     open_mapping = [[<C-t>]],
-    direction = "float",
+    direction = "horizontal",
+    size = function(term)
+      return math.floor(vim.o.lines * 0.1)
+    end,
     shell = "powershell.exe",
-    float_opts = {
-      border = "curved",
-    },
   },
 }
