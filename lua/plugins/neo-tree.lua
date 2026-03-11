@@ -6,6 +6,12 @@ return {
       opts.filesystem = opts.filesystem or {}
       opts.filesystem.window = opts.filesystem.window or {}
       opts.filesystem.window.mappings = opts.filesystem.window.mappings or {}
+      
+      -- Configure window to respect existing splits (don't resize other windows)
+      opts.window = opts.window or {}
+      opts.window.position = "right"
+      opts.window.width = 40
+      opts.window.auto_expand_width = false
 
       -- In neo-tree filesystem view: "g." = set cwd to selected node
       opts.filesystem.window.mappings["g."] = {
