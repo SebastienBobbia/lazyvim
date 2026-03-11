@@ -4,8 +4,13 @@ return {
     dependencies = { "MunifTanjim/nui.nvim" },
     config = function()
       require("opencode").setup({
-        position = "float",
+        position = "left",
         width = 0.4,
+        terminal = {
+          position = "left",
+          width = 0.4,
+          height = 1.0,
+        },
       })
     end,
     keys = {
