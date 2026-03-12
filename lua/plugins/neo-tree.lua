@@ -61,6 +61,33 @@ return {
       opts.window = opts.window or {}
       opts.window.position = "right"
 
+      -- Wire mini.icons directly as the icon provider.
+      -- Neo-tree's default provider calls require("nvim-web-devicons") which
+      -- goes through LazyVim's package.preload shim. That shim only fires when
+      -- something first requires the module, which can happen after neo-tree
+      -- has already rendered its first frame — leaving some files with "?".
+      -- Calling MiniIcons.get() directly avoids the lazy-load race entirely.
+      opts.default_component_configs = opts.default_component_configs or {}
+      opts.default_component_configs.icon = opts.default_component_configs.icon or {}
+      opts.default_component_configs.icon.provider = function(icon, node)
+        local ok, mini_icons = pcall(require, "mini.icons")
+        if not ok then return end
+        if node.type == "file" or node.type == "terminal" then
+          local name = node.type == "terminal" and "terminal" or node.name
+          local glyph, hl, is_default = mini_icons.get("file", name)
+          if not is_default then
+            icon.text = glyph
+            icon.highlight = hl
+          end
+        elseif node.type == "directory" then
+          local glyph, hl, is_default = mini_icons.get("directory", node.name)
+          if not is_default then
+            icon.text = glyph
+            icon.highlight = hl
+          end
+        end
+      end
+
       -- g. mapping: set global cwd to the selected node's directory
       opts.filesystem = opts.filesystem or {}
       opts.filesystem.window = opts.filesystem.window or {}
