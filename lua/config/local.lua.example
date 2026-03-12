@@ -1,0 +1,18 @@
+-- Local environment-specific configuration
+-- Copy this file to lua/config/local.lua and modify it for your environment
+-- This file is git-ignored and will never be committed to the repository
+--
+-- Example use cases:
+-- - Override shell for toggleterm on Windows/PowerShell environments
+-- - Environment-specific paths or settings
+-- - Local development overrides
+
+return {
+  -- Terminal configuration overrides
+  -- Example: Use powershell on Windows environments
+  -- terminal = {
+  --   shell = "powershell.exe",
+  -- },
+
+  -- Add other environment-specific configs here as needed
+}
