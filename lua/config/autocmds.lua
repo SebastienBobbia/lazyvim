@@ -7,4 +7,12 @@
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 
-
+-- Disable autoindent for Visual FoxPro files (prg, subfox)
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "prg", "subfox" },
+  callback = function()
+    vim.opt_local.autoindent = false
+    vim.opt_local.smartindent = false
+    vim.opt_local.cindent = false
+  end,
+})

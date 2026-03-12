@@ -34,17 +34,17 @@ function M.capture_or_diff_from_reg(reg)
   -- Open a new tab with two scratch buffers in diff mode
   vim.cmd("tabnew")
   local buf1 = vim.api.nvim_get_current_buf()
-  vim.api.nvim_buf_set_option(buf1, "buftype", "nofile")
-  vim.api.nvim_buf_set_option(buf1, "bufhidden", "wipe")
-  vim.api.nvim_buf_set_option(buf1, "swapfile", false)
+  vim.bo[buf1].buftype = "nofile"
+  vim.bo[buf1].bufhidden = "wipe"
+  vim.bo[buf1].swapfile = false
   vim.api.nvim_buf_set_lines(buf1, 0, -1, false, vim.split(first, "\n", { plain = true }))
   vim.cmd("diffthis")
 
   vim.cmd("vnew")
   local buf2 = vim.api.nvim_get_current_buf()
-  vim.api.nvim_buf_set_option(buf2, "buftype", "nofile")
-  vim.api.nvim_buf_set_option(buf2, "bufhidden", "wipe")
-  vim.api.nvim_buf_set_option(buf2, "swapfile", false)
+  vim.bo[buf2].buftype = "nofile"
+  vim.bo[buf2].bufhidden = "wipe"
+  vim.bo[buf2].swapfile = false
   vim.api.nvim_buf_set_lines(buf2, 0, -1, false, vim.split(text, "\n", { plain = true }))
   vim.cmd("diffthis")
 

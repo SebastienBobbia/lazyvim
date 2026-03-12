@@ -45,7 +45,7 @@ return {
     vim.keymap.set({ "n", "x" }, "<C-x>", function()
       require("opencode").select()
     end, { desc = "Execute opencode action…" })
-    vim.keymap.set({ "n", "t" }, "<C-o>", function()
+    vim.keymap.set({ "n", "t" }, "<leader>oo", function()
       require("opencode").toggle()
     end, { desc = "Toggle opencode" })
 
@@ -66,5 +66,8 @@ return {
     -- Remap + and - to avoid conflict with C-a / C-x
     vim.keymap.set("n", "+", "<C-a>", { desc = "Increment under cursor", noremap = true })
     vim.keymap.set("n", "-", "<C-x>", { desc = "Decrement under cursor", noremap = true })
+    -- Restore visual-mode increment/decrement (C-a/C-x are taken by opencode)
+    vim.keymap.set("x", "+", "<C-a>", { desc = "Increment", noremap = true })
+    vim.keymap.set("x", "-", "<C-x>", { desc = "Decrement", noremap = true })
   end,
 }

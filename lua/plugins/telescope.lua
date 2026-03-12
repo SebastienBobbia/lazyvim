@@ -2,7 +2,7 @@
 return {
   {
     "nvim-telescope/telescope.nvim",
-    version = "0.1.5",
+    version = false, -- use HEAD; LazyVim telescope extra recommends this
     dependencies = { "nvim-lua/plenary.nvim" },
 
     -- 🔥 Override LazyVim defaults for <leader>/ and <leader>ff

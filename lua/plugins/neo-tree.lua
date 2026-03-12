@@ -66,8 +66,7 @@ return {
             return
           end
 
-          vim.fn.chdir(dir)
-          vim.cmd("lcd " .. vim.fn.fnameescape(dir))
+          vim.cmd.cd(dir)
           vim.notify("Root (cwd) changed to: " .. dir, vim.log.levels.INFO)
         end,
         desc = "Set CWD to node (filesystem)",
