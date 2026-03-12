@@ -3,7 +3,7 @@
 -- Environment-specific overrides can be defined in lua/config/local.lua
 
 return {
-  open_mapping = [[<C-t>]],
+  open_mapping = [[<leader>t]],
   direction = "horizontal",
   size = function(term)
     return math.floor(vim.o.lines * 0.15)
